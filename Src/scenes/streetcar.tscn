@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ch551hc60dk6i"]
+
+[ext_resource type="PackedScene" uid="uid://883tuugih0g" path="res://Src/scenes/main.tscn" id="1_3fg73"]
+[ext_resource type="Texture2D" uid="uid://crhh8aiy0in5h" path="res://Assets/streetcar.jpg" id="2_182xy"]
+
+[node name="Streetcar" unique_id=121123006 instance=ExtResource("1_3fg73")]
+
+[node name="Image" parent="." index="0" unique_id=121123006]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_182xy")
