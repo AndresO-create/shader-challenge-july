@@ -7,4 +7,5 @@
 script = ExtResource("1_olwr1")
 texture = ExtResource("2_qip7r")
 name = "Streetcar"
+scale = 0.5
 metadata/_custom_type_script = "uid://bkmbarrhhkxpv"

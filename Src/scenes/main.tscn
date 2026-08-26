@@ -157,12 +157,11 @@ text = "Current Palette: Black&White"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Background" type="ColorRect" parent="PaletteHud" unique_id=424178286]
+[node name="Background" type="ColorRect" parent="." unique_id=424178286]
 z_index = -1
-layout_mode = 0
-offset_left = -294.0
-offset_top = -182.0
-offset_right = 999.0
-offset_bottom = 657.0
+offset_left = -519.0
+offset_top = -407.0
+offset_right = 774.0
+offset_bottom = 432.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
