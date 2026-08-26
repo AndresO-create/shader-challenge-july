@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ImageRes" format=3 uid="uid://dtn22cf732mtu"]
+
+[ext_resource type="Texture2D" uid="uid://b43gfebc1ryqj" path="res://Assets/images/test images/gpk_logo_transparent_1.png" id="2_17w2n"]
+[ext_resource type="Script" uid="uid://bkmbarrhhkxpv" path="res://Src/scripts/image_res.gd" id="2_rhf54"]
+
+[resource]
+script = ExtResource("2_rhf54")
+texture = ExtResource("2_17w2n")
+name = "Logo (CRT)"
+metadata/_custom_type_script = "uid://bkmbarrhhkxpv"

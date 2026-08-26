@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ImageRes" format=3 uid="uid://crc06g5y22hkr"]
+
+[ext_resource type="Script" uid="uid://bkmbarrhhkxpv" path="res://Src/scripts/image_res.gd" id="1_olwr1"]
+[ext_resource type="Texture2D" uid="uid://crhh8aiy0in5h" path="res://Assets/images/test images/streetcar.jpg" id="2_qip7r"]
+
+[resource]
+script = ExtResource("1_olwr1")
+texture = ExtResource("2_qip7r")
+name = "Streetcar"
+metadata/_custom_type_script = "uid://bkmbarrhhkxpv"

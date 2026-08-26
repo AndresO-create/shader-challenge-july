@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da45eyebfjlbq"
-path="res://.godot/imported/thumbnail.jpg-c1f1028393b0d05a947fc53cdb72ee8a.ctex"
+uid="uid://crhh8aiy0in5h"
+path="res://.godot/imported/streetcar.jpg-be1e95269b3379f5f34e8433b79935f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/thumbnail.jpg"
-dest_files=["res://.godot/imported/thumbnail.jpg-c1f1028393b0d05a947fc53cdb72ee8a.ctex"]
+source_file="res://Assets/images/test images/streetcar.jpg"
+dest_files=["res://.godot/imported/streetcar.jpg-be1e95269b3379f5f34e8433b79935f0.ctex"]
 
 [params]
 

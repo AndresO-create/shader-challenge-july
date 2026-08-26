@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmu4hekmtg1p8"
-path="res://.godot/imported/nu_gpk_logo.png-e9a968ef12cd2201bee9436b885c55a1.ctex"
+uid="uid://b2trn0rrp8tq5"
+path="res://.godot/imported/icon.svg-c76f3634005bb74a257680d1c561e9bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/nu_gpk_logo.png"
-dest_files=["res://.godot/imported/nu_gpk_logo.png-e9a968ef12cd2201bee9436b885c55a1.ctex"]
+source_file="res://Assets/images/test images/icon.svg"
+dest_files=["res://.godot/imported/icon.svg-c76f3634005bb74a257680d1c561e9bb.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

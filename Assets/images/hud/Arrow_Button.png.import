@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crhh8aiy0in5h"
-path="res://.godot/imported/streetcar.jpg-461f164f77d2db77866b148cb048a4f4.ctex"
+uid="uid://qeinm3ltcs7o"
+path="res://.godot/imported/Arrow_Button.png-1bb46808c921913f7b4262d6593bee63.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/streetcar.jpg"
-dest_files=["res://.godot/imported/streetcar.jpg-461f164f77d2db77866b148cb048a4f4.ctex"]
+source_file="res://Assets/images/hud/Arrow_Button.png"
+dest_files=["res://.godot/imported/Arrow_Button.png-1bb46808c921913f7b4262d6593bee63.ctex"]
 
 [params]
 
