@@ -8,7 +8,11 @@ var palette_index : int = 0:
 	set(index):
 		if index >= 0 and index < 12:
 			palette_index = index
-			material.set_shader_parameter("selected_palette", palette_index)
+		elif index < 0:
+			palette_index = palette_names.size() - 1
+		else:
+			palette_index = 0
+		material.set_shader_parameter("selected_palette", palette_index)
 
 	get():
 		current_palette.text = str("Current Palette: %s" % palette_names[palette_index].to_pascal_case())
