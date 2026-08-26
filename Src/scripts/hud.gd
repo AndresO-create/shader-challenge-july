@@ -1,7 +1,7 @@
 extends Sprite2D
-@onready var current_palette: Label = $HUD/CurrentPalette
-@onready var increase: Button = $HUD/Increase
-@onready var decrease: Button = $HUD/Decrease
+@export var increase : Button
+@export var decrease : Button
+@export var current_palette: Label
 
 ##current index of palette
 var palette_index : int = 0:
