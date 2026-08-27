@@ -7,4 +7,5 @@
 script = ExtResource("2_rhf54")
 texture = ExtResource("2_17w2n")
 name = "Logo (CRT)"
+filter = 0
 metadata/_custom_type_script = "uid://bkmbarrhhkxpv"

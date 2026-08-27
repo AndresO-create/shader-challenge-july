@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ImageRes" format=3 uid="uid://cc65nymd5x5i0"]
+
+[ext_resource type="Script" uid="uid://bkmbarrhhkxpv" path="res://Src/scripts/image_res.gd" id="1_jcnnh"]
+[ext_resource type="Texture2D" uid="uid://dk7o18ynadrig" path="res://Assets/images/test images/Batman.jpg" id="2_jcnnh"]
+
+[resource]
+script = ExtResource("1_jcnnh")
+texture = ExtResource("2_jcnnh")
+name = "Batman"
+metadata/_custom_type_script = "uid://bkmbarrhhkxpv"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ImageRes" format=3 uid="uid://dwve3myqusqox"]
+
+[ext_resource type="Script" uid="uid://bkmbarrhhkxpv" path="res://Src/scripts/image_res.gd" id="1_6cmnb"]
+[ext_resource type="Texture2D" uid="uid://brbo2n5rsc7yg" path="res://Assets/images/test images/lighthouse.jpg" id="2_u3bww"]
+
+[resource]
+script = ExtResource("1_6cmnb")
+texture = ExtResource("2_u3bww")
+name = "Lighthouse"
+scale = 1.5
+filter = 0
+metadata/_custom_type_script = "uid://bkmbarrhhkxpv"

@@ -2,11 +2,12 @@
 
 [ext_resource type="Shader" uid="uid://fqdulwjtmfkl" path="res://Src/scripts/shaders/super_gameboy.gdshader" id="1_sqjwk"]
 [ext_resource type="Resource" uid="uid://dtn22cf732mtu" path="res://Src/resources/logo_crt.tres" id="2_7dsgr"]
-[ext_resource type="Script" uid="uid://bvc1mwf1fxnka" path="res://Src/scripts/hud.gd" id="3_25j1w"]
-[ext_resource type="FontFile" uid="uid://b35expveve0yp" path="res://Assets/Super-Mario-World.ttf" id="4_25j1w"]
+[ext_resource type="Script" uid="uid://bvc1mwf1fxnka" path="res://Src/scripts/main.gd" id="3_25j1w"]
 [ext_resource type="Shader" uid="uid://cvhvcx1r24xmn" path="res://Src/scripts/shaders/label.gdshader" id="4_ii6om"]
 [ext_resource type="Texture2D" uid="uid://qeinm3ltcs7o" path="res://Assets/images/hud/Arrow_Button.png" id="4_lv4i0"]
+[ext_resource type="Script" uid="uid://cnsb7rrw7em5h" path="res://Src/scripts/hud/image_hud.gd" id="5_hr4sv"]
 [ext_resource type="Texture2D" uid="uid://b5iwets73qp3s" path="res://Assets/images/hud/frame.png" id="7_ii6om"]
+[ext_resource type="Script" uid="uid://dptv2mxnoargp" path="res://Src/scripts/hud/palette_hud.gd" id="9_btfqp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7ngxi"]
 shader = ExtResource("1_sqjwk")
@@ -20,16 +21,14 @@ shader = ExtResource("4_ii6om")
 shader_parameter/amp = 10.0
 shader_parameter/frequency = 0.5000000074506
 
-[node name="Root" type="Node2D" unique_id=1530598406 node_paths=PackedStringArray("increase", "decrease", "current_palette", "image")]
+[node name="Main" type="Node2D" unique_id=1530598406 node_paths=PackedStringArray("image_hud", "palette_hud", "image")]
 script = ExtResource("3_25j1w")
-increase = NodePath("PaletteHud/Increase")
-decrease = NodePath("PaletteHud/Decrease")
-current_palette = NodePath("PaletteHud/CurrentPalette")
+image_hud = NodePath("ImageHud")
+palette_hud = NodePath("PaletteHud")
 image = NodePath("Image")
 image_res = ExtResource("2_7dsgr")
 
 [node name="Image" type="Sprite2D" parent="." unique_id=1731339210]
-texture_filter = 1
 material = SubResource("ShaderMaterial_7ngxi")
 
 [node name="Camera" type="Camera2D" parent="Image" unique_id=940588961]
@@ -38,8 +37,9 @@ material = SubResource("ShaderMaterial_7ngxi")
 position = Vector2(123, 3)
 scale = Vector2(0.8826582, 0.8826581)
 texture = ExtResource("7_ii6om")
+metadata/_edit_lock_ = true
 
-[node name="ImageHud" type="Control" parent="." unique_id=1362091949]
+[node name="ImageHud" type="Control" parent="." unique_id=1362091949 node_paths=PackedStringArray("increase", "decrease", "label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,6 +50,10 @@ offset_right = -233.0
 offset_bottom = 342.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("5_hr4sv")
+increase = NodePath("Increase")
+decrease = NodePath("Decrease")
+label = NodePath("CurrentImage")
 
 [node name="Decrease" type="Button" parent="ImageHud" unique_id=138186749]
 layout_mode = 1
@@ -94,12 +98,13 @@ offset_right = 390.0
 offset_bottom = -44.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_25j1w")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
 text = "Current Image: Logo (CRT)"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PaletteHud" type="Control" parent="." unique_id=1737971821]
+[node name="PaletteHud" type="Control" parent="." unique_id=1737971821 node_paths=PackedStringArray("increase", "decrease", "label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -110,16 +115,20 @@ offset_right = -225.0
 offset_bottom = -225.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("9_btfqp")
+increase = NodePath("Increase")
+decrease = NodePath("Decrease")
+label = NodePath("CurrentPalette")
 
 [node name="Decrease" type="Button" parent="PaletteHud" unique_id=548089748]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = -139.0
-offset_top = 189.0
-offset_right = -67.0
-offset_bottom = 261.0
+offset_left = -31.0
+offset_top = -87.0
+offset_right = 41.0
+offset_bottom = -15.0
 grow_vertical = 2
 scale = Vector2(-1, 1)
 icon = ExtResource("4_lv4i0")
@@ -132,10 +141,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 577.0
-offset_top = 190.0
-offset_right = 649.0
-offset_bottom = 262.0
+offset_left = 481.0
+offset_top = -95.0
+offset_right = 553.0
+offset_bottom = -23.0
 grow_horizontal = 0
 grow_vertical = 2
 icon = ExtResource("4_lv4i0")
@@ -152,7 +161,7 @@ offset_top = -71.0
 offset_right = 396.0
 offset_bottom = -48.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("4_25j1w")
+theme_override_constants/outline_size = 2
 text = "Current Palette: Black&White"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -165,3 +174,4 @@ offset_right = 774.0
 offset_bottom = 432.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
