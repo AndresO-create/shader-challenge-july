@@ -13,7 +13,7 @@ uniform float threshold_b : hint_range(0.0, 1.0) = 0.50;
 uniform float threshold_c : hint_range(0.0, 1.0) = 0.75;
 
 //palettes
-const vec3[4] black_white = {vec3(0.0), vec3(0.25), vec3(0.75), vec3(1.0)};
+const vec3[4] black_white = {vec3(0.0), vec3(0.33), vec3(0.67), vec3(1.0)};
 const vec3[4] green = {vec3(0, 0.09, 0),vec3(0, 0.6, 0), vec3(0, 0.83, 0), vec3(0, 1.0, 0)};
 const vec3[4] purple_haze = {vec3(0.05, 0.04, 0.05), vec3(0.2, 0.17, 0.24), vec3(0.35, 0.30, 0.42), vec3(0.5, 0.44, 0.60)};
 const vec3[4] purple_pride = {vec3(0.06, 0.04, 0.07), vec3(0.26, 0.18, 0.28), vec3(0.45, 0.32, 0.5), vec3(0.65, 0.46, 0.71)};
