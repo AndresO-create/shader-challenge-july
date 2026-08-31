@@ -7,7 +7,7 @@ a range of premade palettes.
 The shader will then implement a dither pattern based off of the Beyer Matrix dithering method to reduce banding
 
 palettes sourced from: https://www.deviantart.com/advancedfan2020/art/Game-Boy-Palette-Set-Super-Pocket-Boy-1008908495
-Floyd-Steinberlg dithering: https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering
+Beyer-matrix (Ordered) dithering: https://en.wikipedia.org/wiki/Ordered_dithering
 */
 
 //constants
