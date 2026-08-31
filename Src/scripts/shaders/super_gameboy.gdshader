@@ -4,10 +4,10 @@ inspired by the Super GameBoy, this shader will mimic the functionality
 of the Nintendo addon by downsampling the color palette of an image to any of
 a range of premade palettes.
 
-The shader will then implement a dither pattern based off of the Floyd-Steinberg dithering method to reduce banding
+The shader will then implement a dither pattern based off of the Beyer Matrix dithering method to reduce banding
 
 palettes sourced from: https://www.deviantart.com/advancedfan2020/art/Game-Boy-Palette-Set-Super-Pocket-Boy-1008908495
-Floyd-Steinberg dithering: https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering
+Floyd-Steinberlg dithering: https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering
 */
 
 //constants
@@ -41,6 +41,9 @@ const vec3[4] slick_mud = {vec3(0.06, 0.04, 0.02), vec3(0.26, 0.17, 0.1), vec3(0
 
 //selected palette
 uniform int selected_palette : hint_range(0,11) = 0;
+
+//dither strength
+uniform float dither_strength : hint_range(0.0, 0.5, 0.01) = 0.15;
 
 //return palette depending on value of selected_palette
 vec3[4] get_palette(){
@@ -92,15 +95,23 @@ vec3 set_color(float luminance) {
 	}
 }
 
-void dither(){
-	
-}
 void fragment() {
 	//sample colors from image
 	vec4 colors = texture(TEXTURE, UV);
 	
 	//set image value to palette value depending on luminance 
 	float luminance = get_luminance(colors.rgb);
+	
+	//apply dither
+	//determine threshold
+	ivec2 pixelCoord = ivec2(FRAGCOORD.xy);
+	//nearest palette color on matrix
+	float matrixVal = bayerMatrix[pixelCoord.x % 4][pixelCoord.y % 4];
+	
+	//normalize matrix value (sub 0.5) then multiply by dither strength and finally add to luminance of pixel
+	luminance += (matrixVal - 0.5) * dither_strength;
+	//clamp so luminance doesnt exceed 1.0 or become negative
+	luminance = clamp(luminance, 0.0, 1.0);
 	
 	//set rgb values of image to final color
 	vec3 final_color = set_color(luminance);

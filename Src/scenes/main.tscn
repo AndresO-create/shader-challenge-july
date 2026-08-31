@@ -12,6 +12,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7ngxi"]
 shader = ExtResource("1_sqjwk")
 shader_parameter/selected_palette = 0
+shader_parameter/dither_strength = 0.499999988824
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f4ea7"]
 shader = ExtResource("4_ii6om")
