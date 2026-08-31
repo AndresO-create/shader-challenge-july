@@ -2,15 +2,28 @@ shader_type canvas_item;
 /*
 inspired by the Super GameBoy, this shader will mimic the functionality
 of the Nintendo addon by downsampling the color palette of an image to any of
-a range of premade palettes. Best used with B&W images
-* palettes sourced from: https://www.deviantart.com/advancedfan2020/art/Game-Boy-Palette-Set-Super-Pocket-Boy-1008908495
+a range of premade palettes.
+
+The shader will then implement a dither pattern based off of the Floyd-Steinberg dithering method to reduce banding
+
+palettes sourced from: https://www.deviantart.com/advancedfan2020/art/Game-Boy-Palette-Set-Super-Pocket-Boy-1008908495
+Floyd-Steinberg dithering: https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering
 */
 
-//uniforms
+//constants
+
+//matrix for dithering
+const mat4 bayerMatrix = mat4(
+	vec4(0.0/16.0, 8.0/16.0, 2.0/16.0, 10.0/16.0), 
+	vec4(12.0/16.0, 4.0/16.0,  14.0/16.0, 6.0/16.0),
+	vec4(3.0/16.0,  11.0/16.0, 1.0/16.0,  9.0/16.0),
+	vec4(15.0/16.0, 7.0/16.0,  13.0/16.0, 5.0/16.0)
+);
+
 //thresholds
-uniform float threshold_a : hint_range(0.0, 1.0) = 0.25;
-uniform float threshold_b : hint_range(0.0, 1.0) = 0.50;
-uniform float threshold_c : hint_range(0.0, 1.0) = 0.75;
+const float threshold_a  = 0.25;
+const float threshold_b = 0.50;
+const float threshold_c = 0.75;
 
 //palettes
 const vec3[4] black_white = {vec3(0.0), vec3(0.33), vec3(0.67), vec3(1.0)};
@@ -79,6 +92,9 @@ vec3 set_color(float luminance) {
 	}
 }
 
+void dither(){
+	
+}
 void fragment() {
 	//sample colors from image
 	vec4 colors = texture(TEXTURE, UV);

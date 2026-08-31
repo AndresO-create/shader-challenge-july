@@ -11,9 +11,6 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7ngxi"]
 shader = ExtResource("1_sqjwk")
-shader_parameter/threshold_a = 0.25
-shader_parameter/threshold_b = 0.5
-shader_parameter/threshold_c = 0.75
 shader_parameter/selected_palette = 0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f4ea7"]
