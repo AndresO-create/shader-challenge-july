@@ -4,9 +4,12 @@ extends Node2D
 ##
 ##Sets and gets current palette and image of demo.
 
+#hud variables
 @export var image_hud : HUD
 @export var palette_hud : HUD
+@export var dither_hud : HUD
 
+#image varaibles
 @export var image : Sprite2D
 
 @export var image_res : ImageRes
@@ -42,6 +45,8 @@ var image_index : int = 0:
 		#set image using res
 		set_image(image_res)
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("HIDE"): hide_ui()
 
 func _ready() -> void:
 	#initialize image
@@ -65,3 +70,7 @@ func set_image(res : ImageRes) -> void:
 			image.texture_filter = image.TextureFilter.TEXTURE_FILTER_LINEAR
 		1:
 			image.texture_filter = image.TextureFilter.TEXTURE_FILTER_NEAREST
+
+#hide or unhide ui depending on current state
+func hide_ui() -> void:
+	$HUD.visible = abs(int($HUD.visible) - 1)

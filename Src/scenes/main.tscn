@@ -7,22 +7,29 @@
 [ext_resource type="Texture2D" uid="uid://qeinm3ltcs7o" path="res://Assets/images/hud/Arrow_Button.png" id="4_lv4i0"]
 [ext_resource type="Script" uid="uid://cnsb7rrw7em5h" path="res://Src/scripts/hud/image_hud.gd" id="5_hr4sv"]
 [ext_resource type="Texture2D" uid="uid://b5iwets73qp3s" path="res://Assets/images/hud/frame.png" id="7_ii6om"]
+[ext_resource type="Script" uid="uid://d33eyd5rvjwl8" path="res://Src/scripts/hud/dither_hud.gd" id="9_55y88"]
 [ext_resource type="Script" uid="uid://dptv2mxnoargp" path="res://Src/scripts/hud/palette_hud.gd" id="9_btfqp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7ngxi"]
 shader = ExtResource("1_sqjwk")
 shader_parameter/selected_palette = 0
-shader_parameter/dither_strength = 0.499999988824
+shader_parameter/dither_strength = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f4ea7"]
 shader = ExtResource("4_ii6om")
 shader_parameter/amp = 10.0
 shader_parameter/frequency = 0.5000000074506
 
-[node name="Main" type="Node2D" unique_id=1530598406 node_paths=PackedStringArray("image_hud", "palette_hud", "image")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btfqp"]
+shader = ExtResource("4_ii6om")
+shader_parameter/amp = 10.0
+shader_parameter/frequency = 0.5000000074506
+
+[node name="Main" type="Node2D" unique_id=1530598406 node_paths=PackedStringArray("image_hud", "palette_hud", "dither_hud", "image")]
 script = ExtResource("3_25j1w")
-image_hud = NodePath("ImageHud")
-palette_hud = NodePath("PaletteHud")
+image_hud = NodePath("HUD/ImageHud")
+palette_hud = NodePath("HUD/PaletteHud")
+dither_hud = NodePath("HUD/DitherHud")
 image = NodePath("Image")
 image_res = ExtResource("2_7dsgr")
 
@@ -37,15 +44,21 @@ scale = Vector2(0.8826582, 0.8826581)
 texture = ExtResource("7_ii6om")
 metadata/_edit_lock_ = true
 
-[node name="ImageHud" type="Control" parent="." unique_id=1362091949 node_paths=PackedStringArray("increase", "decrease", "label")]
+[node name="HUD" type="Control" parent="." unique_id=2112962447]
 layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ImageHud" type="Control" parent="HUD" unique_id=1362091949 node_paths=PackedStringArray("increase", "decrease", "label")]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -233.0
-offset_top = 342.0
-offset_right = -233.0
-offset_bottom = 342.0
+offset_left = -225.0
+offset_top = 288.0
+offset_right = -225.0
+offset_bottom = 288.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_hr4sv")
@@ -53,47 +66,47 @@ increase = NodePath("Increase")
 decrease = NodePath("Decrease")
 label = NodePath("CurrentImage")
 
-[node name="Decrease" type="Button" parent="ImageHud" unique_id=138186749]
+[node name="Decrease" type="Button" parent="HUD/ImageHud" unique_id=138186749]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 46.0
+offset_left = -7.0
 offset_top = -86.0
-offset_right = 118.0
+offset_right = 65.0
 offset_bottom = -14.0
 grow_vertical = 2
 scale = Vector2(-1, 1)
 icon = ExtResource("4_lv4i0")
 flat = true
 
-[node name="Increase" type="Button" parent="ImageHud" unique_id=766530258]
+[node name="Increase" type="Button" parent="HUD/ImageHud" unique_id=766530258]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 421.0
-offset_top = -86.0
-offset_right = 493.0
-offset_bottom = -14.0
+offset_left = 441.0
+offset_top = -84.0
+offset_right = 513.0
+offset_bottom = -12.0
 grow_horizontal = 0
 grow_vertical = 2
 icon = ExtResource("4_lv4i0")
 flat = true
 
-[node name="CurrentImage" type="Label" parent="ImageHud" unique_id=109170150]
+[node name="CurrentImage" type="Label" parent="HUD/ImageHud" unique_id=109170150]
 material = SubResource("ShaderMaterial_f4ea7")
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 81.0
-offset_top = -62.0
-offset_right = 390.0
-offset_bottom = -44.0
+offset_left = 49.0
+offset_top = -80.0
+offset_right = 358.0
+offset_bottom = -62.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -102,8 +115,8 @@ text = "Current Image: Logo (CRT)"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PaletteHud" type="Control" parent="." unique_id=1737971821 node_paths=PackedStringArray("increase", "decrease", "label")]
-layout_mode = 3
+[node name="PaletteHud" type="Control" parent="HUD" unique_id=1737971821 node_paths=PackedStringArray("increase", "decrease", "label")]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -118,7 +131,7 @@ increase = NodePath("Increase")
 decrease = NodePath("Decrease")
 label = NodePath("CurrentPalette")
 
-[node name="Decrease" type="Button" parent="PaletteHud" unique_id=548089748]
+[node name="Decrease" type="Button" parent="HUD/PaletteHud" unique_id=548089748]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -132,37 +145,75 @@ scale = Vector2(-1, 1)
 icon = ExtResource("4_lv4i0")
 flat = true
 
-[node name="Increase" type="Button" parent="PaletteHud" unique_id=1739379960]
+[node name="Increase" type="Button" parent="HUD/PaletteHud" unique_id=1739379960]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 481.0
-offset_top = -95.0
-offset_right = 553.0
-offset_bottom = -23.0
+offset_left = 441.0
+offset_top = -87.0
+offset_right = 513.0
+offset_bottom = -15.0
 grow_horizontal = 0
 grow_vertical = 2
 icon = ExtResource("4_lv4i0")
 flat = true
 
-[node name="CurrentPalette" type="Label" parent="PaletteHud" unique_id=362230076]
+[node name="CurrentPalette" type="Label" parent="HUD/PaletteHud" unique_id=362230076]
 material = SubResource("ShaderMaterial_f4ea7")
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 47.0
-offset_top = -71.0
-offset_right = 396.0
-offset_bottom = -48.0
+offset_left = 30.0
+offset_top = -39.0
+offset_right = 379.0
+offset_bottom = -16.0
 grow_horizontal = 2
 theme_override_constants/outline_size = 2
 text = "Current Palette: Black&White"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="DitherHud" type="Control" parent="HUD" unique_id=1141925006 node_paths=PackedStringArray("slider", "main")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -232.0
+offset_top = -208.0
+offset_right = -232.0
+offset_bottom = -208.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_55y88")
+slider = NodePath("Slider")
+main = NodePath("../..")
+
+[node name="Slider" type="VSlider" parent="HUD/DitherHud" unique_id=370741906]
+layout_mode = 0
+offset_left = -176.0
+offset_top = 40.0
+offset_right = -160.0
+offset_bottom = 423.0
+max_value = 0.5
+step = 0.01
+
+[node name="Label" type="Label" parent="HUD/DitherHud" unique_id=1000198456]
+material = SubResource("ShaderMaterial_btfqp")
+layout_mode = 0
+offset_left = -144.0
+offset_top = 144.0
+offset_right = -128.0
+offset_bottom = 267.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "Dither"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
 
 [node name="Background" type="ColorRect" parent="." unique_id=424178286]
 z_index = -1

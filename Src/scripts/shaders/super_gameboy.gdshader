@@ -43,7 +43,7 @@ const vec3[4] slick_mud = {vec3(0.06, 0.04, 0.02), vec3(0.26, 0.17, 0.1), vec3(0
 uniform int selected_palette : hint_range(0,11) = 0;
 
 //dither strength
-uniform float dither_strength : hint_range(0.0, 0.5, 0.01) = 0.15;
+uniform float dither_strength : hint_range(0.0, 0.5, 0.01) = 0.0;
 
 //return palette depending on value of selected_palette
 vec3[4] get_palette(){
